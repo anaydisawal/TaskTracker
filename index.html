@@ -1,0 +1,326 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+.app{min-height:600px;padding:1.5rem;background:#0f1117;color:#e2e8f0;font-family:sans-serif;}
+.section{display:none;}
+.section.active{display:block;animation:fadeIn .2s;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.home-header{text-align:center;padding:2rem 0 2.5rem;}
+.home-header h1{font-size:28px;font-weight:600;color:#fff;letter-spacing:.5px;}
+.home-header p{font-size:14px;color:#64748b;margin-top:6px;}
+.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:720px;margin:0 auto;}
+.home-card{border-radius:14px;padding:1.75rem 1.25rem;cursor:pointer;border:1px solid #1e2535;background:#161b27;text-align:left;display:flex;flex-direction:column;gap:10px;transition:transform .15s,border-color .15s;}
+.home-card:hover{transform:translateY(-4px);}
+.home-card .hc-icon{font-size:24px;width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;}
+.home-card .hc-label{font-size:15px;font-weight:600;color:#f1f5f9;}
+.home-card .hc-desc{font-size:12px;color:#64748b;line-height:1.5;}
+.card-summer .hc-icon{background:#2d1f5e;font-size:20px;}
+.card-summer:hover{border-color:#7F77DD;}
+.card-todo .hc-icon{background:#0d3a2e;font-size:20px;}
+.card-todo:hover{border-color:#1D9E75;}
+.card-reminder .hc-icon{background:#3a1a0d;font-size:20px;}
+.card-reminder:hover{border-color:#D85A30;}
+.back-btn{background:none;border:1px solid #2a3145;border-radius:8px;padding:6px 14px;font-size:13px;cursor:pointer;color:#94a3b8;margin-bottom:1.5rem;display:inline-flex;align-items:center;gap:6px;}
+.back-btn:hover{background:#1e2535;color:#e2e8f0;}
+.section-title{font-size:20px;font-weight:600;color:#f1f5f9;margin-bottom:1.25rem;display:flex;align-items:center;gap:8px;}
+.add-row{display:flex;gap:8px;margin-bottom:1rem;flex-wrap:wrap;}
+.add-row input,.add-row select{flex:1;min-width:120px;background:#161b27;border:1px solid #2a3145;border-radius:8px;padding:8px 12px;font-size:13px;color:#e2e8f0;}
+.add-row input::placeholder{color:#475569;}
+.add-row input:focus,.add-row select:focus{outline:none;border-color:#7F77DD;}
+.add-row select option{background:#161b27;}
+.add-btn{background:#7F77DD;color:#fff;border:none;border-radius:8px;padding:8px 18px;font-size:13px;cursor:pointer;white-space:nowrap;font-weight:500;}
+.add-btn:hover{background:#534AB7;}
+.add-btn-green{background:#1D9E75;}
+.add-btn-green:hover{background:#0F6E56;}
+.tbl-wrap{border-radius:12px;overflow:hidden;border:1px solid #1e2535;}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+thead tr{background:#1a2030;}
+th{padding:10px 14px;text-align:left;font-weight:500;color:#64748b;font-size:12px;text-transform:uppercase;letter-spacing:.5px;}
+td{padding:10px 14px;border-top:1px solid #1e2535;color:#cbd5e1;vertical-align:middle;}
+tr:hover td{background:#161b27;}
+.badge{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap;}
+.st-ns{background:#2d1f5e;color:#AFA9EC;}
+.st-ip{background:#3a2800;color:#EF9F27;}
+.st-c{background:#0d3a2e;color:#5DCAA5;}
+.open-btn{background:#1a2535;color:#7F77DD;border:1px solid #2d3a5e;border-radius:8px;padding:4px 12px;font-size:11px;cursor:pointer;font-weight:500;}
+.open-btn:hover{background:#2d1f5e;}
+.del-btn{background:none;border:none;color:#475569;cursor:pointer;font-size:16px;padding:0 4px;line-height:1;}
+.del-btn:hover{color:#E24B4A;}
+.sidepanel{display:none;margin-top:1.5rem;border:1px solid #2a3145;border-radius:12px;overflow:hidden;}
+.sidepanel.open{display:block;animation:fadeIn .2s;}
+.sp-header{background:#1a2030;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2a3145;}
+.sp-header span{font-size:14px;font-weight:600;color:#AFA9EC;}
+.sp-header button{background:none;border:none;cursor:pointer;color:#64748b;font-size:18px;line-height:1;}
+.sp-header button:hover{color:#e2e8f0;}
+.sp-body{padding:1rem;background:#0f1117;}
+.date-display{text-align:center;margin-bottom:2rem;padding:1.5rem;background:#161b27;border-radius:12px;border:1px solid #1e2535;}
+.date-display .day-lbl{font-size:12px;color:#64748b;text-transform:uppercase;letter-spacing:1px;}
+.date-display .date-big{font-size:30px;font-weight:600;color:#fff;margin-top:4px;}
+.todo-add{display:flex;gap:8px;margin-bottom:1rem;}
+.todo-add input{flex:1;background:#161b27;border:1px solid #2a3145;border-radius:8px;padding:10px 14px;font-size:13px;color:#e2e8f0;}
+.todo-add input::placeholder{color:#475569;}
+.todo-add input:focus{outline:none;border-color:#1D9E75;}
+.todo-item{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;background:#161b27;margin-bottom:8px;border:1px solid #1e2535;}
+.todo-item input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:#1D9E75;}
+.todo-item label{font-size:14px;color:#cbd5e1;flex:1;cursor:pointer;}
+.todo-item.done label{text-decoration:line-through;color:#475569;}
+.remind-item{background:#161b27;border-radius:10px;padding:12px 16px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;border:1px solid #1e2535;}
+.ri-name{font-size:13px;font-weight:500;color:#f1f5f9;}
+.ri-parent{font-size:11px;color:#64748b;margin-top:2px;}
+.ri-due{font-size:11px;background:#3a1a0d;color:#F0997B;border-radius:20px;padding:4px 12px;white-space:nowrap;font-weight:500;}
+.empty{text-align:center;padding:2.5rem;color:#475569;font-size:13px;}
+.no-remind{text-align:center;padding:3rem;color:#475569;}
+.no-remind .nr-icon{font-size:32px;margin-bottom:10px;}
+.no-remind p{font-size:14px;}
+</style>
+
+<div class="app">
+  <div id="home" class="section active">
+    <div class="home-header">
+      <h1>My Task Tracker</h1>
+      <p>What would you like to work on today?</p>
+    </div>
+    <div class="cards-grid">
+      <button class="home-card card-summer" onclick="show('summer')">
+        <div class="hc-icon">☀️</div>
+        <div class="hc-label">Summer Goals</div>
+        <div class="hc-desc">Big goals and projects for the season</div>
+      </button>
+      <button class="home-card card-todo" onclick="show('todo')">
+        <div class="hc-icon">✅</div>
+        <div class="hc-label">Today's To-Do</div>
+        <div class="hc-desc">Daily checklist, clears each new day</div>
+      </button>
+      <button class="home-card card-reminder" onclick="show('reminders')">
+        <div class="hc-icon">🔔</div>
+        <div class="hc-label">Reminders</div>
+        <div class="hc-desc">Sub-tasks due within 1 day</div>
+      </button>
+    </div>
+  </div>
+
+  <div id="summer" class="section">
+    <button class="back-btn" onclick="show('home')">← Back</button>
+    <div class="section-title">☀️ Summer Goals</div>
+    <div class="add-row">
+      <input id="sg-goal" placeholder="New goal (e.g. Calculus)" />
+      <select id="sg-status">
+        <option>Not Started</option>
+        <option>In Progress</option>
+        <option>Completed</option>
+      </select>
+      <input type="date" id="sg-due" />
+      <button class="add-btn" onclick="addGoal()">+ Add Goal</button>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Goal</th><th>Status</th><th>Due Date</th><th>Sub-tasks</th><th></th></tr></thead>
+        <tbody id="sg-body"><tr><td colspan="5" class="empty">No goals yet — add one above!</td></tr></tbody>
+      </table>
+    </div>
+    <div id="sidepanel" class="sidepanel">
+      <div class="sp-header">
+        <span id="sp-title">Sub-tasks</span>
+        <button onclick="closePanel()">✕</button>
+      </div>
+      <div class="sp-body">
+        <div class="add-row">
+          <input id="sp-sub" placeholder="New sub-task (e.g. Limits)" />
+          <select id="sp-status">
+            <option>Not Started</option>
+            <option>In Progress</option>
+            <option>Completed</option>
+          </select>
+          <input type="date" id="sp-due" />
+          <button class="add-btn" onclick="addSub()">+ Add</button>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Sub-task</th><th>Status</th><th>Due Date</th><th></th></tr></thead>
+            <tbody id="sp-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="todo" class="section">
+    <button class="back-btn" onclick="show('home')">← Back</button>
+    <div class="date-display">
+      <div class="day-lbl" id="today-day"></div>
+      <div class="date-big" id="today-date"></div>
+    </div>
+    <div class="todo-add">
+      <input id="td-input" placeholder="Add a task for today..." onkeydown="if(event.key==='Enter')addTodo()" />
+      <button class="add-btn add-btn-green" onclick="addTodo()">+ Add</button>
+    </div>
+    <div id="td-list"></div>
+  </div>
+
+  <div id="reminders" class="section">
+    <button class="back-btn" onclick="show('home')">← Back</button>
+    <div class="section-title">🔔 Reminders</div>
+    <div id="remind-list"></div>
+  </div>
+</div>
+
+<script>
+let goals=JSON.parse(localStorage.getItem('sg_goals_v2')||'[]');
+let todos=JSON.parse(localStorage.getItem('td_todos_v2')||'{}');
+let openGoalIdx=null;
+
+function save(){localStorage.setItem('sg_goals_v2',JSON.stringify(goals));}
+function saveTodo(){localStorage.setItem('td_todos_v2',JSON.stringify(todos));}
+
+function show(sec){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(sec).classList.add('active');
+  if(sec==='summer') renderGoals();
+  if(sec==='todo') renderTodo();
+  if(sec==='reminders') renderReminders();
+}
+
+function sc(s){return s==='Not Started'?'st-ns':s==='In Progress'?'st-ip':'st-c';}
+
+function fmt(d){
+  if(!d) return '—';
+  const [y,m,dd]=d.split('-');
+  return `${dd}/${m}/${y}`;
+}
+
+function renderGoals(){
+  const tb=document.getElementById('sg-body');
+  if(!goals.length){tb.innerHTML='<tr><td colspan="5" class="empty">No goals yet — add one above!</td></tr>';closePanel();return;}
+  tb.innerHTML=goals.map((g,i)=>`<tr>
+    <td style="font-weight:500;color:#f1f5f9">${g.name}</td>
+    <td><span class="badge ${sc(g.status)}">${g.status}</span></td>
+    <td>${fmt(g.due)}</td>
+    <td><button class="open-btn" onclick="openPanel(${i})">Open (${(g.subs||[]).length})</button></td>
+    <td><button class="del-btn" onclick="delGoal(${i})">✕</button></td>
+  </tr>`).join('');
+}
+
+function addGoal(){
+  const n=document.getElementById('sg-goal').value.trim();
+  if(!n) return;
+  goals.push({name:n,status:document.getElementById('sg-status').value,due:document.getElementById('sg-due').value,subs:[]});
+  document.getElementById('sg-goal').value='';
+  document.getElementById('sg-due').value='';
+  save();renderGoals();
+}
+
+function delGoal(i){
+  goals.splice(i,1);
+  if(openGoalIdx===i) closePanel();
+  else if(openGoalIdx>i) openGoalIdx--;
+  save();renderGoals();
+}
+
+function openPanel(i){
+  openGoalIdx=i;
+  document.getElementById('sp-title').textContent='Sub-tasks — '+goals[i].name;
+  const p=document.getElementById('sidepanel');
+  p.classList.add('open');
+  renderSubs();
+  p.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function closePanel(){
+  document.getElementById('sidepanel').classList.remove('open');
+  openGoalIdx=null;
+}
+
+function renderSubs(){
+  if(openGoalIdx===null) return;
+  const subs=goals[openGoalIdx].subs||[];
+  const tb=document.getElementById('sp-body');
+  if(!subs.length){tb.innerHTML='<tr><td colspan="4" class="empty">No sub-tasks yet.</td></tr>';return;}
+  tb.innerHTML=subs.map((s,j)=>`<tr>
+    <td style="color:#f1f5f9">${s.name}</td>
+    <td><span class="badge ${sc(s.status)}">${s.status}</span></td>
+    <td>${fmt(s.due)}</td>
+    <td><button class="del-btn" onclick="delSub(${j})">✕</button></td>
+  </tr>`).join('');
+}
+
+function addSub(){
+  const n=document.getElementById('sp-sub').value.trim();
+  if(!n||openGoalIdx===null) return;
+  if(!goals[openGoalIdx].subs) goals[openGoalIdx].subs=[];
+  goals[openGoalIdx].subs.push({name:n,status:document.getElementById('sp-status').value,due:document.getElementById('sp-due').value});
+  document.getElementById('sp-sub').value='';
+  document.getElementById('sp-due').value='';
+  save();renderSubs();renderGoals();
+}
+
+function delSub(j){
+  goals[openGoalIdx].subs.splice(j,1);
+  save();renderSubs();renderGoals();
+}
+
+function getTodayKey(){
+  const d=new Date();
+  return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+}
+
+function renderTodo(){
+  const now=new Date();
+  const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('today-day').textContent=days[now.getDay()];
+  document.getElementById('today-date').textContent=`${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+  const key=getTodayKey();
+  const list=todos[key]||[];
+  const el=document.getElementById('td-list');
+  if(!list.length){el.innerHTML='<div class="empty">Nothing here yet — add your first task!</div>';return;}
+  el.innerHTML=list.map((t,i)=>`<div class="todo-item ${t.done?'done':''}">
+    <input type="checkbox" id="td${i}" ${t.done?'checked':''} onchange="toggleTodo(${i})"/>
+    <label for="td${i}">${t.text}</label>
+    <button class="del-btn" onclick="delTodo(${i})">✕</button>
+  </div>`).join('');
+}
+
+function addTodo(){
+  const v=document.getElementById('td-input').value.trim();
+  if(!v) return;
+  const key=getTodayKey();
+  if(!todos[key]) todos[key]=[];
+  todos[key].push({text:v,done:false});
+  document.getElementById('td-input').value='';
+  saveTodo();renderTodo();
+}
+
+function toggleTodo(i){
+  const key=getTodayKey();
+  todos[key][i].done=!todos[key][i].done;
+  saveTodo();renderTodo();
+}
+
+function delTodo(i){
+  const key=getTodayKey();
+  todos[key].splice(i,1);
+  saveTodo();renderTodo();
+}
+
+function renderReminders(){
+  const el=document.getElementById('remind-list');
+  const now=new Date();now.setHours(0,0,0,0);
+  let items=[];
+  goals.forEach(g=>{
+    (g.subs||[]).forEach(s=>{
+      if(!s.due) return;
+      const d=new Date(s.due);d.setHours(0,0,0,0);
+      const diff=(d-now)/(1000*60*60*24);
+      if(diff>=0&&diff<=1) items.push({name:s.name,parent:g.name,due:s.due});
+    });
+  });
+  if(!items.length){
+    el.innerHTML='<div class="no-remind"><div class="nr-icon">🎉</div><p>No reminders for today!</p><p style="font-size:12px;margin-top:6px;color:#334155">Sub-tasks due within 1 day will appear here.</p></div>';
+    return;
+  }
+  el.innerHTML=items.map(it=>`<div class="remind-item">
+    <div><div class="ri-name">${it.name}</div><div class="ri-parent">under ${it.parent}</div></div>
+    <div class="ri-due">Due ${fmt(it.due)}</div>
+  </div>`).join('');
+}
+</script>
